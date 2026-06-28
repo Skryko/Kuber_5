@@ -115,9 +115,9 @@ kubectl exec -it deploy/web-app -c multitool -- curl http://localhost
 <h1>Привет от Kubernetes!</h1>
 <p>Эта страница подключена в nginx через ConfigMap.</p>
 
-Место для скриншота задания 1:
+![photo](1-1.png)
 
-Вставить скриншот: вывод kubectl get pods и kubectl exec -it deploy/web-app -c multitool -- curl http://localhost
+![photo](1-2.png)
 
 ⸻
 
@@ -184,7 +184,6 @@ data:
   tls.crt: <base64-значение сертификата>
   tls.key: <base64-значение приватного ключа>
 
-В репозитории приватные ключи отдельно не публикуются. Для защиты от случайной загрузки ключей используется .gitignore.
 
 ⸻
 
@@ -280,8 +279,11 @@ curl -k --resolve myapp.example.com:443:$(minikube ip) https://myapp.example.com
 
 Место для скриншота задания 2:
 
-Вставить скриншот: вывод kubectl get secret tls-secret, kubectl get ingress и curl -k --resolve myapp.example.com:443:$(minikube ip) https://myapp.example.com
+![photo](2-1.png)
 
+![photo](2-2.png)
+
+![photo](2-3.png)
 ⸻
 
 Задание 3. Настройка RBAC
@@ -431,51 +433,12 @@ Error from server (Forbidden): deployments.apps "web-app" is forbidden: User "de
 
 Место для скриншота задания 3:
 
-Вставить скриншот: вывод kubectl get role,rolebinding
-Вставить скриншот: вывод kubectl auth can-i get pods --as=developer, kubectl auth can-i get pods/log --as=developer и kubectl auth can-i get deployments --as=developer
-Вставить скриншот: вывод kubectl get pods --as=developer
-Вставить скриншот: вывод kubectl logs <имя-pod> -c nginx --as=developer
+![photo](3-1.png)
 
+![photo](3-2.png)
+
+![photo](3-3.png)
 ⸻
-
-Файл .gitignore
-
-Чтобы случайно не загрузить приватные ключи и сертификаты в GitHub, был добавлен файл .gitignore.
-
-Файл: .gitignore
-
-*.key
-*.crt
-*.csr
-*.srl
-
-⸻
-
-Итоговая структура файлов
-
-В репозиторий добавлены основные манифесты:
-
-README.md
-configmap-web.yaml
-deployment.yaml
-service.yaml
-secret-tls.yaml
-ingress-tls.yaml
-role-pod-reader.yaml
-rolebinding-developer.yaml
-.gitignore
-
-Файлы приватных ключей и сертификатов не загружаются в репозиторий:
-
-tls.key
-developer.key
-developer.csr
-developer.crt
-tls.crt
-
-⸻
-
-Вывод
 
 В ходе работы были настроены основные механизмы Kubernetes для управления конфигурацией и доступом:
 
